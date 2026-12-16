@@ -563,6 +563,10 @@ pre {
 }
 
 /* ONE BUG, TEN PHASES INSPECTOR */
+.inspector-wrap {
+  margin-top: 40px;
+}
+
 .inspector {
   border-top: 1px solid var(--hair);
   border-bottom: 1px solid var(--hair);

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Six-Lens Audit &amp; Proof-to-Prune Principles</title>
+  <desc id="desc">Animated six-lens audit matrix feeding into the four non-negotiable engineering rules recorded in LEDGER.md.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7" opacity="0.6" />
+    </pattern>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857" />
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-out {
+        stroke: #047857;
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+        fill: none;
+        animation: dash-flow 1.6s linear infinite;
+      }
+      .scan-1 { animation: lens-scan 9s ease-in-out infinite 0s; }
+      .scan-2 { animation: lens-scan 9s ease-in-out infinite 1.5s; }
+      .scan-3 { animation: lens-scan 9s ease-in-out infinite 3s; }
+      .scan-4 { animation: lens-scan 9s ease-in-out infinite 4.5s; }
+      .scan-5 { animation: lens-scan 9s ease-in-out infinite 6s; }
+      .scan-6 { animation: lens-scan 9s ease-in-out infinite 7.5s; }
+      @keyframes dash-flow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes lens-scan {
+        0%, 18%, 100% { stroke: #CBD5E1; stroke-width: 1.25; }
+        6%, 12% { stroke: #4F46E5; stroke-width: 2.2; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-out, .scan-1, .scan-2, .scan-3, .scan-4, .scan-5, .scan-6 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="560" rx="12" fill="#F8FAFC" />
+  <rect x="0" y="0" width="1200" height="560" rx="12" fill="url(#grid)" />
+  <rect x="0.5" y="0.5" width="1199" height="559" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="44" y="54" class="sans" font-size="28" font-weight="700" fill="#0F172A" letter-spacing="-0.4">Six-Lens Audit &amp; Proof-to-Prune Principles</text>
+  <text x="44" y="82" class="sans" font-size="15" fill="#475569">Every module receives a verdict in LEDGER.md before any code changes</text>
+
+  <!-- Collector lines feeding from 6-lens grid to Rules panel -->
+  <path d="M 744 179 H 772 V 451 H 744" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
+  <path d="M 744 315 H 794" class="flow-out" marker-end="url(#arrow-emerald)" />
+  <circle r="4" fill="#047857">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 744 315 L 796 315" />
+  </circle>
+
+  <!-- 6 Lens Cards (2 columns x 3 rows) -->
+  <!-- 1. Correctness -->
+  <rect x="40" y="122" width="340" height="114" rx="8" fill="#FFFFFF" class="scan-1" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="58" y="138" width="28" height="28" rx="6" fill="#EEF2FF" />
+  <rect x="65" y="145" width="5" height="5" fill="#4F46E5" />
+  <rect x="74" y="154" width="5" height="5" fill="#4F46E5" />
+  <path d="M 70 147 H 76 V 154 M 67 150 V 156 H 74" fill="none" stroke="#4F46E5" stroke-width="1.3" />
+  <text x="58" y="191" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Correctness</text>
+  <text x="58" y="213" class="sans" font-size="13" fill="#475569">State machines, invariants, concurrency</text>
+
+  <!-- 2. Security -->
+  <rect x="404" y="122" width="340" height="114" rx="8" fill="#FFFFFF" class="scan-2" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="422" y="138" width="28" height="28" rx="6" fill="#EEF2FF" />
+  <path d="M 436 144 L 444 147 V 153 C 444 157 440 160 436 162 C 432 160 428 157 428 153 V 147 Z" fill="none" stroke="#4F46E5" stroke-width="1.5" />
+  <text x="422" y="191" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Security</text>
+  <text x="422" y="213" class="sans" font-size="13" fill="#475569">Trust boundaries, auth, injection, secrets</text>
+
+  <!-- 3. Excess -->
+  <rect x="40" y="258" width="340" height="114" rx="8" fill="#FFFFFF" class="scan-3" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="58" y="274" width="28" height="28" rx="6" fill="#EEF2FF" />
+  <circle cx="67" cy="293" r="3" fill="none" stroke="#4F46E5" stroke-width="1.4" />
+  <circle cx="77" cy="293" r="3" fill="none" stroke="#4F46E5" stroke-width="1.4" />
+  <path d="M 69 291 L 77 281 M 75 291 L 67 281" stroke="#4F46E5" stroke-width="1.4" stroke-linecap="round" />
+  <text x="58" y="327" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Excess</text>
+  <text x="58" y="349" class="sans" font-size="13" fill="#475569">Dead code, duplication, unused deps</text>
+
+  <!-- 4. Abstractions -->
+  <rect x="404" y="258" width="340" height="114" rx="8" fill="#FFFFFF" class="scan-4" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="422" y="274" width="28" height="28" rx="6" fill="#EEF2FF" />
+  <path d="M 436 281 L 444 285 L 436 289 L 428 285 Z M 428 290 L 436 294 L 444 290 M 428 295 L 436 299 L 444 295" fill="none" stroke="#4F46E5" stroke-width="1.4" stroke-linejoin="round" />
+  <text x="422" y="327" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Abstractions</text>
+  <text x="422" y="349" class="sans" font-size="13" fill="#475569">Inline pass-throughs, extract 3x patterns</text>
+
+  <!-- 5. Performance -->
+  <rect x="40" y="394" width="340" height="114" rx="8" fill="#FFFFFF" class="scan-5" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="58" y="410" width="28" height="28" rx="6" fill="#EEF2FF" />
+  <path d="M 65 429 A 9 9 0 1 1 79 429" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M 72 424 L 77 419" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" />
+  <text x="58" y="463" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Performance</text>
+  <text x="58" y="485" class="sans" font-size="13" fill="#475569">Hot paths, N+1 queries, blocking I/O</text>
+
+  <!-- 6. Agent-Friendliness -->
+  <rect x="404" y="394" width="340" height="114" rx="8" fill="#FFFFFF" class="scan-6" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="422" y="410" width="28" height="28" rx="6" fill="#EEF2FF" />
+  <rect x="428" y="417" width="16" height="13" rx="2" fill="none" stroke="#4F46E5" stroke-width="1.4" />
+  <path d="M 432 421 L 435 423.5 L 432 426 M 437 426 H 441" fill="none" stroke="#4F46E5" stroke-width="1.3" stroke-linecap="round" />
+  <text x="422" y="463" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Agent-Friendliness</text>
+  <text x="422" y="485" class="sans" font-size="13" fill="#475569">Fast tests, clear types, grep-able code</text>
+
+  <!-- Right Panel: Non-Negotiable Rules -->
+  <rect x="800" y="122" width="360" height="386" rx="10" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+  <path d="M 800 128 Q 800 122 806 122 L 1154 122 Q 1160 122 1160 128 L 800 128 Z" fill="#10B981" />
+  <text x="828" y="164" class="sans" font-size="20" font-weight="700" fill="#0F172A">Non-Negotiable Rules</text>
+  <line x1="824" y1="184" x2="1136" y2="184" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Rule 1 -->
+  <path d="M 838 206 L 847 210 V 218 C 847 223 843 227 838 229 C 833 227 829 223 829 218 V 210 Z" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
+  <path d="M 834 218 L 837 221 L 842 215" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" />
+  <text x="862" y="216" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">Every speed claim needs</text>
+  <text x="862" y="236" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">a benchmark</text>
+  <line x1="824" y1="256" x2="1136" y2="256" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Rule 2 -->
+  <path d="M 838 278 L 847 282 V 290 C 847 295 843 299 838 301 C 833 299 829 295 829 290 V 282 Z" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
+  <path d="M 834 290 L 837 293 L 842 287" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" />
+  <text x="862" y="288" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">Every reliability claim needs</text>
+  <text x="862" y="308" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">a test</text>
+  <line x1="824" y1="328" x2="1136" y2="328" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Rule 3 -->
+  <path d="M 838 350 L 847 354 V 362 C 847 367 843 371 838 373 C 833 371 829 367 829 362 V 354 Z" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5" />
+  <path d="M 834 362 L 837 365 L 842 359" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" />
+  <text x="862" y="360" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">Never trade correctness</text>
+  <text x="862" y="380" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">for speed</text>
+  <line x1="824" y1="400" x2="1136" y2="400" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Rule 4 -->
+  <path d="M 838 422 L 847 426 V 434 C 847 439 843 443 838 445 C 833 443 829 439 829 434 V 426 Z" fill="#ECFDF5" stroke="#047857" stroke-width="1.5" />
+  <path d="M 834 434 L 837 437 L 842 431" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" />
+  <text x="862" y="432" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">Unprimed independent agent</text>
+  <text x="862" y="452" class="sans" font-size="14.5" font-weight="600" fill="#0F172A">audits the final diff</text>
+</svg>

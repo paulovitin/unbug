@@ -233,31 +233,17 @@ def render_home_html(
       </div>
     </div>
 
-    <section id="how" class="proof-section">
-      <div class="galley grid-12">
-        <div class="margin-col">{how_margin}</div>
-        <div class="content-col">
-          <h2 class="section-title">{how_title}</h2>
-          <p class="section-lead">{how_caption}</p>
-          <ol class="how-steps-list">
-{how_steps_html}
-          </ol>
-        </div>
-        <div class="content-col">
-          <img class="proof-figure" src="/assets/unbug-how-it-works.png" alt="{how_img_alt}" width="1376" height="768" loading="lazy" />
-          <a class="figure-link" href="/assets/unbug-how-it-works.png">{how_view_full}</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="proof-section proof-section-wide-gap">
+    <section id="skills" class="proof-section">
       <div class="galley grid-12">
         <div class="margin-col">{phases_margin}</div>
         <div class="content-col">
           <h2 class="section-title">{phases_title}</h2>
           <p class="section-lead">{phases_lead}</p>
 
-          <div id="phase-inspector" class="inspector">
+          <img class="proof-figure" src="/assets/prove-and-prune-pipeline.svg" alt="prove-and-prune 10-phase engineering loop" width="1200" height="580" />
+          <a class="figure-link" href="/assets/prove-and-prune-pipeline.svg">{how_view_full}</a>
+
+          <div id="phase-inspector" class="inspector inspector-wrap">
             <div class="phase-rail" role="tablist" aria-label="{phases_title}">
 {phase_tabs_html}
             </div>
@@ -312,17 +298,34 @@ def render_home_html(
       </div>
     </section>
 
-    <section id="lenses" class="proof-section">
+    <section id="lenses" class="proof-section proof-section-wide-gap">
       <div class="galley grid-12">
         <div class="margin-col">{lenses_margin}</div>
         <div class="content-col">
           <h2 class="section-title">{lenses_title}</h2>
           <p class="section-lead">{lenses_caption}</p>
-          <img class="proof-figure" src="/assets/prove-and-prune-six-lenses.png" alt="{lenses_img_alt}" width="1376" height="768" loading="lazy" />
-          <a class="figure-link" href="/assets/prove-and-prune-six-lenses.png">{lenses_view_full}</a>
+          <img class="proof-figure" src="/assets/prove-and-prune-six-lenses.svg" alt="{lenses_img_alt}" width="1200" height="560" loading="lazy" />
+          <a class="figure-link" href="/assets/prove-and-prune-six-lenses.svg">{lenses_view_full}</a>
           <ul class="lenses-list">
 {lenses_html}
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="proof-section">
+      <div class="galley grid-12">
+        <div class="margin-col">{how_margin}</div>
+        <div class="content-col">
+          <h2 class="section-title">{how_title}</h2>
+          <p class="section-lead">{how_caption}</p>
+          <ol class="how-steps-list">
+{how_steps_html}
+          </ol>
+        </div>
+        <div class="content-col">
+          <img class="proof-figure" src="/assets/unbug-how-it-works.svg" alt="{how_img_alt}" width="1200" height="540" loading="lazy" />
+          <a class="figure-link" href="/assets/unbug-how-it-works.svg">{how_view_full}</a>
         </div>
       </div>
     </section>
@@ -442,8 +445,8 @@ def render_skill_html(base: str, lang: str, skill: Any, raw_skill: str) -> str:
     if skill.name == "prove-and-prune":
         diagram_block = (
             '<div class="skill-diagram">'
-            '<img class="proof-figure" src="/assets/prove-and-prune-pipeline.png" '
-            'alt="prove-and-prune 10-phase loop" width="1376" height="768" loading="lazy" />'
+            '<img class="proof-figure" src="/assets/prove-and-prune-pipeline.svg" '
+            'alt="prove-and-prune 10-phase loop" width="1200" height="580" loading="lazy" />'
             "</div>"
         )
 

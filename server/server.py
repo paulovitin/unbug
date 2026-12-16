@@ -86,6 +86,10 @@ HTML_CSP = (
     "font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 )
 TEXT_CSP = "default-src 'none'; frame-ancestors 'none'; sandbox"
+SVG_CSP = (
+    "default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; "
+    "script-src 'none'; frame-ancestors 'none'; sandbox"
+)
 
 MAX_FILE_BYTES = 2 * 1024 * 1024  # largest single file served
 MAX_FILES_PER_SKILL = 200
@@ -748,8 +752,9 @@ class Handler(BaseHTTPRequestHandler):
         if target.stat().st_size > MAX_FILE_BYTES:
             return self.send_text(413, "File too large.\n")
         ctype = STATIC_MIME.get(target.suffix.lower(), "application/octet-stream")
+        csp = SVG_CSP if target.suffix.lower() == ".svg" else TEXT_CSP
         data = target.read_bytes()
-        self.send_bytes(200, data, ctype, cache_control="public, max-age=300")
+        self.send_bytes(200, data, ctype, csp=csp, cache_control="public, max-age=300")
 
     def route_skill(self, base: str, skills: Dict[str, Skill], parts: List[str]) -> None:
         skill = skills.get(parts[0])

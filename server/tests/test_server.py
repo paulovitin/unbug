@@ -521,6 +521,7 @@ class NegotiationAndSiteTest(unittest.TestCase):
         self.assertIn("camera=()", headers["Permissions-Policy"])
         self.assertNotIn("style=", body)
         self.assertIn("https://github.com/paulovitin/unbug", body)
+        self.assertLess(body.index("prove-and-prune-pipeline.svg"), body.index("unbug-how-it-works.svg"))
 
     def test_markdown_accept_gets_text_markdown(self):
         status, headers, body = self.srv.get("/", {"Accept": "text/markdown, text/html, */*"})
@@ -566,7 +567,21 @@ class NegotiationAndSiteTest(unittest.TestCase):
     def test_static_and_assets_are_served_and_traversal_blocked(self):
         self.assertEqual(self.srv.get("/static/site.css")[0], 200)
         self.assertEqual(self.srv.get("/static/site.js")[0], 200)
-        self.assertEqual(self.srv.get("/assets/unbug-how-it-works.png")[0], 200)
+        st_png, h_png, _ = self.srv.request("GET", "/assets/unbug-how-it-works.png")
+        self.assertEqual(st_png, 200)
+        self.assertNotIn("unsafe-inline", h_png["Content-Security-Policy"])
+        for svg_name in (
+            "unbug-how-it-works.svg",
+            "prove-and-prune-pipeline.svg",
+            "prove-and-prune-six-lenses.svg",
+        ):
+            with self.subTest(asset=svg_name):
+                st, h, body = self.srv.get("/assets/" + svg_name)
+                self.assertEqual(st, 200)
+                self.assertEqual(h["Content-Type"], "image/svg+xml")
+                self.assertIn("script-src 'none'", h["Content-Security-Policy"])
+                self.assertIn("style-src 'unsafe-inline'", h["Content-Security-Policy"])
+                self.assertIn("<svg", body)
         for bad in ("/static/../server.py", "/static/%2e%2e/server.py", "/assets/../README.md"):
             self.assertEqual(self.srv.get(bad)[0], 404)
 

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">prove-and-prune — 10-Phase Engineering Loop</title>
+  <desc id="desc">Animated 10-phase closed engineering loop showing Baseline, Audit, Human Review Gate, Safety Net, Model, Counterexamples, Explicit States, Fix and Delete, Optimize, Lock In, and Repeat.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7" opacity="0.6" />
+    </pattern>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4F46E5" />
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .loop-flow {
+        stroke: #4F46E5;
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+        fill: none;
+        animation: dash-flow 1.4s linear infinite;
+      }
+      .gate-ring {
+        stroke: #D97706;
+        stroke-width: 2;
+        fill: none;
+        animation: gate-pulse 2.8s ease-out infinite;
+      }
+      .p-glow-0 { animation: phase-indigo 14s ease-in-out infinite 0s; }
+      .p-glow-1 { animation: phase-indigo 14s ease-in-out infinite 0.7s; }
+      .p-glow-2 { animation: phase-emerald 14s ease-in-out infinite 2.4s; }
+      .p-glow-3 { animation: phase-indigo 14s ease-in-out infinite 3.7s; }
+      .p-glow-4 { animation: phase-indigo 14s ease-in-out infinite 5.0s; }
+      .p-glow-5 { animation: phase-indigo 14s ease-in-out infinite 6.9s; }
+      .p-glow-6 { animation: phase-indigo 14s ease-in-out infinite 8.2s; }
+      .p-glow-7 { animation: phase-indigo 14s ease-in-out infinite 9.5s; }
+      .p-glow-8 { animation: phase-emerald 14s ease-in-out infinite 10.8s; }
+      .p-glow-9 { animation: phase-indigo 14s ease-in-out infinite 12.1s; }
+      @keyframes dash-flow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes gate-pulse {
+        0% { opacity: 0.9; stroke-width: 2; }
+        70%, 100% { opacity: 0; stroke-width: 8; }
+      }
+      @keyframes phase-indigo {
+        0%, 12%, 100% { stroke: #CBD5E1; stroke-width: 1.25; }
+        4%, 8% { stroke: #4F46E5; stroke-width: 2.4; }
+      }
+      @keyframes phase-emerald {
+        0%, 12%, 100% { stroke: #10B981; stroke-width: 1.5; }
+        4%, 8% { stroke: #047857; stroke-width: 2.6; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loop-flow, .gate-ring,
+        .p-glow-0, .p-glow-1, .p-glow-2, .p-glow-3, .p-glow-4,
+        .p-glow-5, .p-glow-6, .p-glow-7, .p-glow-8, .p-glow-9 {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="580" rx="12" fill="#F8FAFC" />
+  <rect x="0" y="0" width="1200" height="580" rx="12" fill="url(#grid)" />
+  <rect x="0.5" y="0.5" width="1199" height="579" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="44" y="54" class="sans" font-size="28" font-weight="700" fill="#0F172A" letter-spacing="-0.4">prove-and-prune — 10-Phase Engineering Loop</text>
+  <text x="44" y="82" class="sans" font-size="15" fill="#475569">Evidence-driven audit, formal verification, pruning, and optimization</text>
+
+  <!-- Continuous closed cycle behind cards (1 -> Gate -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 1) -->
+  <path id="cycle-orbit"
+        d="M 330 196 L 1160 196 Q 1184 196 1184 220 L 1184 410 Q 1184 434 1160 434 L 138 434 Q 138 315 234 315 Q 330 315 330 270 L 330 196"
+        class="loop-flow" />
+
+  <!-- Entry arrow 0 -> 1 -->
+  <path d="M 215 196 L 238 196" class="loop-flow" marker-end="url(#arrow-indigo)" />
+  <!-- Visible gap arrowheads -->
+  <path d="M 418 196 L 434 196" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <path d="M 516 196 L 531 196" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <path d="M 716 196 L 739 196" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <path d="M 924 196 L 947 196" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <!-- Right curve down into Phase 5 -->
+  <path d="M 1160 196 Q 1184 196 1184 220 L 1184 410 Q 1184 434 1165 434" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <!-- Bottom row right-to-left arrows -->
+  <path d="M 964 434 L 934 434" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <path d="M 733 434 L 703 434" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <path d="M 502 434 L 472 434" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <path d="M 271 434 L 241 434" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+  <!-- Return curve 9 -> 1 -->
+  <path d="M 138 366 Q 138 315 234 315 Q 330 315 330 270" stroke="#4F46E5" stroke-width="2" fill="none" marker-end="url(#arrow-indigo)" />
+
+  <!-- Orbiting loop signal dot -->
+  <circle r="4.5" fill="#4F46E5">
+    <animateMotion dur="14s" repeatCount="indefinite"
+      path="M 330 196 L 1160 196 Q 1184 196 1184 220 L 1184 410 Q 1184 434 1160 434 L 138 434 Q 138 315 234 315 Q 330 315 330 270 L 330 196" />
+  </circle>
+
+  <!-- TOP ROW -->
+  <!-- 0. BASELINE -->
+  <rect x="40" y="128" width="175" height="136" rx="8" fill="#FFFFFF" class="p-glow-0" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 40 134 Q 40 128 46 128 L 209 128 Q 215 128 215 134 L 40 134 Z" fill="#4F46E5" />
+  <rect x="108" y="144" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="56" y="176" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">0. BASELINE</text>
+  <text x="56" y="200" class="sans" font-size="12.5" fill="#475569">Tests, benchmarks,</text>
+  <text x="56" y="218" class="mono" font-size="12" fill="#475569">LEDGER.md</text>
+
+  <!-- 1. AUDIT -->
+  <rect x="243" y="128" width="175" height="136" rx="8" fill="#FFFFFF" class="p-glow-1" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 243 134 Q 243 128 249 128 L 412 128 Q 418 128 418 134 L 243 134 Z" fill="#4F46E5" />
+  <rect x="311" y="144" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="259" y="176" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">1. AUDIT</text>
+  <text x="259" y="200" class="sans" font-size="12.5" fill="#475569">6 lenses (read-only)</text>
+
+  <!-- HUMAN REVIEW GATE -->
+  <rect x="438" y="128" width="78" height="136" rx="8" class="gate-ring" />
+  <rect x="438" y="128" width="78" height="136" rx="8" fill="#D97706" />
+  <text x="477" y="180" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">HUMAN</text>
+  <text x="477" y="198" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">REVIEW</text>
+  <text x="477" y="216" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#FFFFFF">GATE</text>
+
+  <!-- 2. SAFETY NET (emerald) -->
+  <rect x="536" y="128" width="180" height="136" rx="8" fill="#FFFFFF" class="p-glow-2" stroke="#10B981" stroke-width="1.5" />
+  <path d="M 536 134 Q 536 128 542 128 L 710 128 Q 716 128 716 134 L 536 134 Z" fill="#10B981" />
+  <rect x="607" y="144" width="38" height="8" rx="4" fill="#10B981" />
+  <text x="552" y="176" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">2. SAFETY NET</text>
+  <text x="552" y="200" class="sans" font-size="12.5" fill="#475569">Property &amp; mutation</text>
+  <text x="552" y="218" class="sans" font-size="12.5" fill="#475569">tests</text>
+
+  <!-- 3. MODEL -->
+  <rect x="744" y="128" width="180" height="136" rx="8" fill="#FFFFFF" class="p-glow-3" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 744 134 Q 744 128 750 128 L 918 128 Q 924 128 924 134 L 744 134 Z" fill="#4F46E5" />
+  <rect x="815" y="144" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="760" y="176" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">3. MODEL</text>
+  <text x="760" y="200" class="sans" font-size="12.5" fill="#475569">Formal state-</text>
+  <text x="760" y="218" class="sans" font-size="12.5" fill="#475569">machine check</text>
+
+  <!-- 4. COUNTEREXAMPLES -->
+  <rect x="952" y="128" width="208" height="136" rx="8" fill="#FFFFFF" class="p-glow-4" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 952 134 Q 952 128 958 128 L 1154 128 Q 1160 128 1160 134 L 952 134 Z" fill="#4F46E5" />
+  <rect x="1037" y="144" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="968" y="176" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">4. COUNTEREXAMPLES</text>
+  <text x="968" y="200" class="sans" font-size="12.5" fill="#475569">Traces to real tests</text>
+
+  <!-- BOTTOM ROW (right to left: 5 -> 6 -> 7 -> 8 -> 9) -->
+  <!-- 5. MAKE IT EXPLICIT -->
+  <rect x="964" y="366" width="196" height="136" rx="8" fill="#FFFFFF" class="p-glow-5" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 964 372 Q 964 366 970 366 L 1154 366 Q 1160 366 1160 372 L 964 372 Z" fill="#4F46E5" />
+  <rect x="1043" y="382" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="980" y="414" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">5. MAKE IT EXPLICIT</text>
+  <text x="980" y="438" class="sans" font-size="12.5" fill="#475569">Typed states &amp;</text>
+  <text x="980" y="456" class="sans" font-size="12.5" fill="#475569">invariants</text>
+
+  <!-- 6. FIX & DELETE -->
+  <rect x="733" y="366" width="196" height="136" rx="8" fill="#FFFFFF" class="p-glow-6" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 733 372 Q 733 366 739 366 L 923 366 Q 929 366 929 372 L 733 372 Z" fill="#4F46E5" />
+  <rect x="812" y="382" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="749" y="414" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">6. FIX &amp; DELETE</text>
+  <text x="749" y="438" class="sans" font-size="12.5" fill="#475569">Fix bugs, prune</text>
+  <text x="749" y="456" class="sans" font-size="12.5" fill="#475569">dead code</text>
+
+  <!-- 7. OPTIMIZE -->
+  <rect x="502" y="366" width="196" height="136" rx="8" fill="#FFFFFF" class="p-glow-7" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 502 372 Q 502 366 508 366 L 692 366 Q 698 366 698 372 L 502 372 Z" fill="#4F46E5" />
+  <rect x="581" y="382" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="518" y="414" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">7. OPTIMIZE</text>
+  <text x="518" y="438" class="sans" font-size="12.5" fill="#475569">Profile first, 10x</text>
+  <text x="518" y="456" class="sans" font-size="12.5" fill="#475569">target, oracle check</text>
+
+  <!-- 8. LOCK IN (emerald) -->
+  <rect x="271" y="366" width="196" height="136" rx="8" fill="#FFFFFF" class="p-glow-8" stroke="#10B981" stroke-width="1.5" />
+  <path d="M 271 372 Q 271 366 277 366 L 461 366 Q 467 366 467 372 L 271 372 Z" fill="#10B981" />
+  <rect x="350" y="382" width="38" height="8" rx="4" fill="#10B981" />
+  <text x="287" y="414" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">8. LOCK IN</text>
+  <text x="287" y="438" class="sans" font-size="12.5" fill="#475569">CI gates &amp; thresholds</text>
+
+  <!-- 9. REPEAT -->
+  <rect x="40" y="366" width="196" height="136" rx="8" fill="#FFFFFF" class="p-glow-9" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 40 372 Q 40 366 46 366 L 230 366 Q 236 366 236 372 L 40 372 Z" fill="#4F46E5" />
+  <rect x="119" y="382" width="38" height="8" rx="4" fill="#4F46E5" />
+  <text x="56" y="414" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">9. REPEAT</text>
+  <text x="56" y="438" class="sans" font-size="12.5" fill="#475569">Loop until clean +</text>
+  <text x="56" y="456" class="sans" font-size="12.5" fill="#475569">independent audit</text>
+</svg>

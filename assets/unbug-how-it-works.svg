@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">How Unbug Works</title>
+  <desc id="desc">Animated 4-step workflow from user prompt to verbatim SKILL.md execution over read-only HTTPS.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7" opacity="0.6" />
+    </pattern>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4F46E5" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#047857" />
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-indigo {
+        stroke: #4F46E5;
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+        fill: none;
+        animation: dash-flow 1.4s linear infinite;
+      }
+      .flow-emerald {
+        stroke: #047857;
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+        fill: none;
+        animation: dash-flow 1.6s linear infinite;
+      }
+      .step-pulse-1 { animation: card-glow 8s ease-in-out infinite 0s; }
+      .step-pulse-2 { animation: card-glow 8s ease-in-out infinite 2s; }
+      .step-pulse-3 { animation: card-glow 8s ease-in-out infinite 4s; }
+      .step-pulse-4 { animation: card-glow-green 8s ease-in-out infinite 6s; }
+      @keyframes dash-flow {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes card-glow {
+        0%, 22%, 100% { stroke: #CBD5E1; stroke-width: 1.25; }
+        8%, 16% { stroke: #4F46E5; stroke-width: 2.2; }
+      }
+      @keyframes card-glow-green {
+        0%, 22%, 100% { stroke: #10B981; stroke-width: 1.5; }
+        8%, 16% { stroke: #047857; stroke-width: 2.5; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-indigo, .flow-emerald, .step-pulse-1, .step-pulse-2, .step-pulse-3, .step-pulse-4 {
+          animation: none;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="540" rx="12" fill="#F8FAFC" />
+  <rect x="0" y="0" width="1200" height="540" rx="12" fill="url(#grid)" />
+  <rect x="0.5" y="0.5" width="1199" height="539" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="44" y="54" class="sans" font-size="28" font-weight="700" fill="#0F172A" letter-spacing="-0.4">How Unbug Works</text>
+  <text x="44" y="82" class="sans" font-size="15" fill="#475569">Zero installs. Plain HTTPS instructions for any AI coding agent.</text>
+
+  <!-- Vertical Request/Response Links to Unbug Server -->
+  <path id="req-up" d="M 454 412 L 454 342" class="flow-indigo" marker-end="url(#arrow-indigo)" />
+  <path id="skill-up" d="M 1038 412 L 1038 342" class="flow-emerald" marker-end="url(#arrow-emerald)" />
+
+  <!-- Animated signal dots on vertical links -->
+  <circle r="4" fill="#4F46E5">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 454 412 L 454 342" />
+  </circle>
+  <circle r="4" fill="#047857">
+    <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M 1038 412 L 1038 342" />
+  </circle>
+
+  <!-- Horizontal Main Flow Track behind cards + gaps -->
+  <path d="M 285 230 L 326 230" class="flow-indigo" marker-end="url(#arrow-indigo)" />
+  <path d="M 577 230 L 618 230" class="flow-indigo" marker-end="url(#arrow-indigo)" />
+  <path d="M 869 230 L 910 230" class="flow-indigo" marker-end="url(#arrow-indigo)" />
+
+  <!-- Traveling dots across each horizontal step -->
+  <circle r="4" fill="#4F46E5">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 285 230 L 328 230" />
+  </circle>
+  <circle r="4" fill="#4F46E5">
+    <animateMotion dur="2s" begin="0.65s" repeatCount="indefinite" path="M 577 230 L 620 230" />
+  </circle>
+  <circle r="4" fill="#4F46E5">
+    <animateMotion dur="2s" begin="1.3s" repeatCount="indefinite" path="M 869 230 L 912 230" />
+  </circle>
+
+  <!-- Card 1: 1. Prompt -->
+  <rect x="40" y="118" width="245" height="224" rx="10" fill="#FFFFFF" class="step-pulse-1" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 40 124 Q 40 118 46 118 L 279 118 Q 285 118 285 124 L 285 124 L 40 124 Z" fill="#4F46E5" />
+  <rect x="115" y="136" width="95" height="25" rx="12.5" fill="#4F46E5" />
+  <text x="162.5" y="153" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">1. Prompt</text>
+  <!-- User icon -->
+  <circle cx="162.5" cy="184" r="7" fill="none" stroke="#475569" stroke-width="1.8" />
+  <path d="M 149 204 C 149 196 176 196 176 204" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+  <!-- Amber prompt pill -->
+  <rect x="82" y="220" width="161" height="30" rx="15" fill="#D97706" />
+  <text x="162.5" y="240" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#FFFFFF">use unbug.tech</text>
+  <text x="162.5" y="282" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#0F172A">Ask any coding agent</text>
+  <text x="162.5" y="302" text-anchor="middle" class="sans" font-size="14" fill="#475569">in your repo</text>
+
+  <!-- Card 2: 2. Fetch Index -->
+  <rect x="332" y="118" width="245" height="224" rx="10" fill="#FFFFFF" class="step-pulse-2" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 332 124 Q 332 118 338 118 L 571 118 Q 577 118 577 124 L 332 124 Z" fill="#4F46E5" />
+  <rect x="394" y="136" width="121" height="25" rx="12.5" fill="#4F46E5" />
+  <text x="454.5" y="153" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">2. Fetch Index</text>
+  <!-- Agent bot icon -->
+  <rect x="441" y="177" width="27" height="20" rx="4" fill="none" stroke="#475569" stroke-width="1.8" />
+  <line x1="454.5" y1="172" x2="454.5" y2="177" stroke="#475569" stroke-width="1.8" />
+  <path d="M 448 185 L 452 188 L 448 191" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+  <line x1="456" y1="191" x2="462" y2="191" stroke="#475569" stroke-width="1.6" stroke-linecap="round" />
+  <text x="454.5" y="218" text-anchor="middle" class="sans" font-size="12" fill="#475569">Codex · Claude Code · agy</text>
+  <text x="454.5" y="235" text-anchor="middle" class="sans" font-size="12" fill="#475569">OpenCode · pi</text>
+  <rect x="352" y="248" width="205" height="28" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="454.5" y="266" text-anchor="middle" class="mono" font-size="12" fill="#0F172A">GET https://unbug.tech/</text>
+  <text x="454.5" y="302" text-anchor="middle" class="sans" font-size="13.5" font-weight="600" fill="#0F172A">Receives plain-text</text>
+  <text x="454.5" y="320" text-anchor="middle" class="sans" font-size="13.5" fill="#475569">skill list &amp; rules</text>
+
+  <!-- Card 3: 3. Choose Skill -->
+  <rect x="624" y="118" width="245" height="224" rx="10" fill="#FFFFFF" class="step-pulse-3" stroke="#CBD5E1" stroke-width="1.25" />
+  <path d="M 624 124 Q 624 118 630 118 L 863 118 Q 869 118 869 124 L 624 124 Z" fill="#4F46E5" />
+  <rect x="683" y="136" width="127" height="25" rx="12.5" fill="#4F46E5" />
+  <text x="746.5" y="153" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">3. Choose Skill</text>
+  <!-- Checklist icon -->
+  <path d="M 730 183 L 734 187 L 740 180" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="745" y1="184" x2="764" y2="184" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M 730 197 L 734 201 L 740 194" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="745" y1="198" x2="764" y2="198" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+  <text x="746.5" y="246" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#0F172A">Agent lists skills and</text>
+  <text x="746.5" y="266" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#0F172A">asks which to run.</text>
+  <text x="746.5" y="298" text-anchor="middle" class="sans" font-size="13.5" fill="#475569">Nothing is installed.</text>
+
+  <!-- Card 4: 4. Execute Verbatim -->
+  <rect x="916" y="118" width="244" height="224" rx="10" fill="#FFFFFF" class="step-pulse-4" stroke="#10B981" stroke-width="1.5" />
+  <path d="M 916 124 Q 916 118 922 118 L 1154 118 Q 1160 118 1160 124 L 916 124 Z" fill="#10B981" />
+  <rect x="960" y="136" width="156" height="25" rx="12.5" fill="#047857" />
+  <text x="1038" y="153" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FFFFFF">4. Execute Verbatim</text>
+  <!-- Shield check icon -->
+  <path d="M 1038 174 L 1051 180 V 190 C 1051 198 1045 204 1038 207 C 1031 204 1025 198 1025 190 V 180 Z" fill="none" stroke="#047857" stroke-width="1.8" />
+  <path d="M 1032 190 L 1036.5 194.5 L 1044.5 186.5" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round" />
+  <rect x="936" y="224" width="204" height="44" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+  <text x="1038" y="242" text-anchor="middle" class="mono" font-size="12" fill="#065F46">GET /s/&lt;name&gt;</text>
+  <text x="1038" y="259" text-anchor="middle" class="mono" font-size="11.5" fill="#047857">→ SKILL.md + SHA-256</text>
+  <text x="1038" y="298" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#0F172A">Runs directly in your</text>
+  <text x="1038" y="317" text-anchor="middle" class="sans" font-size="14" fill="#475569">project</text>
+
+  <!-- Bottom Row: skills folder -> read-only mount -> Unbug Server -->
+  <rect x="40" y="412" width="245" height="88" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <!-- Folder icon -->
+  <path d="M 60 444 H 70 L 73 448 H 84 V 466 H 60 Z" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round" />
+  <text x="96" y="461" class="mono" font-size="14" font-weight="600" fill="#0F172A">skills/*/SKILL.md</text>
+
+  <!-- Mount arrow -->
+  <path d="M 285 456 L 414 456" class="flow-emerald" marker-end="url(#arrow-emerald)" />
+  <circle r="4" fill="#047857">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 285 456 L 416 456" />
+  </circle>
+  <text x="352" y="443" text-anchor="middle" class="sans" font-size="12" fill="#475569">read-only mount</text>
+
+  <!-- Unbug Server wide card -->
+  <rect x="420" y="412" width="740" height="88" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" />
+  <text x="790" y="447" text-anchor="middle" class="sans" font-size="17" font-weight="700" fill="#0F172A">Unbug Server</text>
+  <text x="790" y="473" text-anchor="middle" class="sans" font-size="13.5" fill="#475569">Read-Only GET/HEAD · Single-file Python stdlib · Loopback + HTTPS</text>
+</svg>
