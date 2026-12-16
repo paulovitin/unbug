@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+**/.env
+docker-compose.override.yml
+**/docker-compose.override.yml
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+preview.html
+server/tests
+server/deploy
+server/docker-compose.yml
+server/.env.example
+server/smoke.sh
+server/stats.py

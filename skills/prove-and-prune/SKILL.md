@@ -1,0 +1,84 @@
+---
+name: prove-and-prune
+description: Full audit and hardening run that makes a codebase fast and reliable. A six-lens audit recorded in a ledger, the bug history turned into property tests, model checking of the critical state machines, removal of excess code, measured optimization and CI gates. Long-running. Starts read-only and stops for review after the audit.
+---
+
+# Prove and prune
+
+HOW TO RUN: start with phases 0 and 1 only. Then stop, show me the ledger and wait for my go-ahead before changing any code.
+
+GOAL: make this software fast and reliable. Every speed claim needs a benchmark; every reliability claim needs a test. Work in phases. Do not move on without showing the evidence for the current phase.
+
+## 0. BASELINE
+
+Build, run the full test suite and record what passes, what is flaky, coverage, lines of code and benchmark numbers for the main paths. Confirm that the model checker, the profiler and the test tools actually run. Make the feedback loop fast: one command to build, one to test, and a subset of tests that runs in seconds; write them in AGENTS.md (or CLAUDE.md). Create LEDGER.md: log every claim with its evidence and status, and reread it at the start of each phase.
+
+## 1. AUDIT (no code changes)
+
+List every module in LEDGER.md. Make one pass per lens and give every module a verdict for each lens. "Nothing found" is a valid verdict; "not reviewed" is not.
+
+- Correctness: implicit state machines (states, transitions, triggers), undeclared invariants, error paths, concurrency.
+- Security: trust boundaries, input validation, authentication and authorization, injection, secrets, vulnerable dependencies.
+- Excess: dead code, duplication, unused dependencies, features nobody calls.
+- Abstractions: layers with a single implementation or that only forward calls (inline them); logic repeated in three or more places (extract it).
+- Performance: hot paths, N+1 queries, needless I/O, allocations in loops, blocking calls.
+- Agent-friendliness: slow or flaky tests, hidden global state, magic that grep cannot follow, huge files, missing types, vague error messages.
+
+Every finding gets file:line, evidence, severity and confidence.
+
+## 2. SAFETY NET
+
+Go through the git history and the issues and turn every bug that was fixed into a property test. Run the suite under the race detector or sanitizers if the language has them. Then run mutation testing on the critical modules: every surviving mutant is a blind spot, so add tests until it dies.
+
+## 3. MODEL
+
+Model the critical state machines only, using the invariants
+from phase 1 as properties. Pick the checker that fits the
+project and say why:
+
+- Stateright when the code is Rust, so the model is the real
+  code. Its liveness checks are incomplete: use it for safety.
+- FizzBee or SPIN (Promela) otherwise; both check liveness
+  with fairness. In SPIN, use the breadth-first mode to get
+  the shortest trace for safety properties.
+- TLA+ with TLC when Java is available.
+- A hand-written exhaustive BFS in the project's language only
+  for a small machine with safety properties. It must print
+  the shortest counterexample, and you must show that it
+  catches a bug you plant on purpose.
+
+Run the checker and show the output, the bounds used and the
+number of distinct states explored. Point out where the model
+simplifies the code.
+
+## 4. COUNTEREXAMPLES
+
+Every counterexample trace becomes a test against the real code. If it does not reproduce, the model is wrong: fix the model. If it reproduces, fix the code, one fix per commit. Then add stateful property tests: random sequences of events against the real code, checking every invariant after each step.
+
+## 5. MAKE IT EXPLICIT
+
+Rewrite each implicit state machine as one state type plus one transition function, so an invalid transition fails to compile or trips an assertion. Add the phase 1 invariants to the code as assertions.
+
+## 6. FIX AND DELETE (only when everything is green)
+
+Work through the audit findings by severity. Every bug or security fix starts with a failing test. Confirm dead code, duplication and unused dependencies with tools (coverage, static analysis) before removing them. Report the lines removed.
+
+## 7. OPTIMIZE
+
+Profile first, on realistic data. Target: 10x on the three slowest paths from phase 0. If you fall short, report the real number and what blocks the rest. Go in this order: algorithms and data structures, I/O (batching, N+1 queries), caching, allocations, micro-optimizations last. Keep the old implementation as an oracle and compare old against new on random inputs before removing it. Never trade correctness for speed.
+
+## 8. LOCK IN
+
+Put the property tests, the model checker run and the benchmarks in CI with regression thresholds.
+
+## 9. REPEAT
+
+Run the audit again. Stop when a full pass finds nothing new of medium severity or higher.
+
+## RULES
+
+- Never claim anything you did not run. If you could not verify it, write "not verified".
+- A critical security finding jumps the queue: fix it right after phase 2.
+- Small reversible commits, tests green on each one.
+- Ask before changing a public API or observable behavior.
+- At the end, have a separate agent with no context of this work audit the diff and the ledger.

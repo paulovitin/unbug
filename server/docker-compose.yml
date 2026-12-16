@@ -1,0 +1,45 @@
+# Unbug HTTP server
+#
+#   python3 server.py --free-port     pick a free port and put it in .env as PORT
+#   docker compose up -d              server on 127.0.0.1:PORT (8787 if PORT is not set)
+
+services:
+  unbug:
+    image: python:3.13-alpine@sha256:2dd78ad5cf13a0b68f5134dc49aa9950203a8cf4b7463431b9f3b398287c5059
+    container_name: unbug-server
+    command: ["python", "/app/server.py"]
+    init: true
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+      SKILLS_DIR: /skills
+      ASSETS_DIR: /assets
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      REQUIRE_PUBLIC_URL: ${REQUIRE_PUBLIC_URL:-}
+      SKILLS_TOKEN: ${SKILLS_TOKEN:-}
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ./locales.py:/app/locales.py:ro
+      - ./web.py:/app/web.py:ro
+      - ./static:/app/static:ro
+      - ../skills:/skills:ro
+      - ../assets:/assets:ro
+    ports:
+      # Loopback only on the host. Inside the container the port is always 8787.
+      - "127.0.0.1:${PORT:-8787}:8787"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8787/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

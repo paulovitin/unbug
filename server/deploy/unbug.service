@@ -1,0 +1,55 @@
+# systemd unit for machines without Docker.
+# Expects the repository in /opt/unbug, readable by everyone:
+#
+#   sudo chmod -R a+rX /opt/unbug
+#   sudo cp server/deploy/unbug.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now unbug
+#   journalctl -u unbug -f
+
+[Unit]
+Description=unbug (skill server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/unbug/server/server.py
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=SKILLS_DIR=/opt/unbug/skills
+Environment=PUBLIC_URL=https://unbug.tech
+Environment=REQUIRE_PUBLIC_URL=1
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Settings in this file win over the ones above. Put PORT=... here to change
+# the port, and SKILLS_TOKEN=... to make the server private (mode 600).
+EnvironmentFile=-/etc/unbug.env
+Restart=on-failure
+RestartSec=2
+
+# Run as a throwaway unprivileged user with a read-only view of the system.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=256M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target
