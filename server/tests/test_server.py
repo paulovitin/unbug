@@ -512,7 +512,10 @@ class NegotiationAndSiteTest(unittest.TestCase):
         self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
         self.assertIn("seam-agent-pre", body)
         self.assertIn('<link rel="alternate" type="text/plain"', body)
-        self.assertIn("# " + self.srv.base.split("//", 1)[1], body)
+        host = self.srv.base.split("//", 1)[1]
+        self.assertIn("# " + host, body)
+        self.assertIn('data-copy="use %s"' % host, body)
+        self.assertNotIn('data-copy="use %s/prove-and-prune"' % host, body)
         self.assertNotIn("X-Robots-Tag", headers)
         self.assertEqual(headers["Cross-Origin-Opener-Policy"], "same-origin")
         self.assertIn("camera=()", headers["Permissions-Policy"])

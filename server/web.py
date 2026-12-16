@@ -108,7 +108,7 @@ def render_home_html(
     featured_sha = featured.sha256[:16] if featured is not None else sha16
     featured_url = "%s/s/prove-and-prune" % base
 
-    cmd_prompt = "use %s/prove-and-prune" % host
+    cmd_prompt = "use %s" % host
     verify_index_cmd = "curl -fsS %s/ | sha256sum" % base
     verify_skill_cmd = "curl -fsSL %s" % featured_url
 
