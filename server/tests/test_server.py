@@ -585,6 +585,25 @@ class NegotiationAndSiteTest(unittest.TestCase):
         for bad in ("/static/../server.py", "/static/%2e%2e/server.py", "/assets/../README.md"):
             self.assertEqual(self.srv.get(bad)[0], 404)
 
+    def test_mobile_adaptation_markup_and_assets(self):
+        browser = {"Accept": "text/html"}
+        for path in ("/", "/alpha"):
+            with self.subTest(path=path):
+                status, _, body = self.srv.get(path, browser)
+                self.assertEqual(status, 200)
+                self.assertIn("viewport-fit=cover", body)
+                self.assertIn('name="theme-color"', body)
+                self.assertLess(body.index("</nav>"), body.index('class="lang-trigger"'))
+        _, _, home = self.srv.get("/", browser)
+        self.assertIn('class="seam-shell"', home)
+
+        st_css, _, css = self.srv.get("/static/site.css")
+        self.assertEqual(st_css, 200)
+        self.assertIn("safe-area-inset-bottom", css)
+        self.assertIn("@media (pointer: coarse)", css)
+        self.assertIn('[aria-pressed="true"]', css)
+        self.assertNotIn("!important", css)
+
 
 class LocalizationTest(unittest.TestCase):
     @classmethod
@@ -610,6 +629,7 @@ class LocalizationTest(unittest.TestCase):
                 self.assertIn('lang="%s"' % code, body)
                 expected_dir = "rtl" if code == "ar" else "ltr"
                 self.assertIn('dir="%s"' % expected_dir, body)
+                self.assertNotIn("style=", body)
 
     def test_accept_language_negotiates_in_place_without_redirect(self):
         status, headers, body = self.srv.get(

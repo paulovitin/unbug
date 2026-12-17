@@ -47,11 +47,11 @@ def _masthead(loc: Dict[str, Any], host_label: str, home_href: str) -> str:
       <a href="{home_href}#skills">{nav_skills}</a>
       <a href="/llms.txt">{nav_source}</a>
       <a href="{repo_url}" rel="noopener">GitHub</a>
-      <button type="button" class="lang-trigger" popovertarget="lang-menu" aria-label="{nav_lang_label}">
-        <span>{lang_name}</span>
-        <span aria-hidden="true">▾</span>
-      </button>
     </nav>
+    <button type="button" class="lang-trigger" popovertarget="lang-menu" aria-label="{nav_lang_label}">
+      <span>{lang_name}</span>
+      <span aria-hidden="true">▾</span>
+    </button>
   </div>
   <div id="lang-menu" popover="auto" class="lang-popover">
     <ul class="lang-list">
@@ -156,7 +156,8 @@ def render_home_html(
 <html lang="{lang}" dir="{dir}">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
   <title>{meta_title}</title>
   <meta name="description" content="{meta_desc}" />
   <link rel="canonical" href="{canonical}" />
@@ -176,6 +177,7 @@ def render_home_html(
 {masthead}
 
   <main id="main-content">
+    <div class="seam-shell">
     <section class="seam-stage" data-mode="human" aria-label="{seam_slider_label}">
       <div class="seam-layer seam-human">
         <div class="galley grid-12">
@@ -220,7 +222,7 @@ def render_home_html(
 
     <div class="seam-controls">
       <div class="galley seam-controls-inner">
-        <span>{seam_hint}</span>
+        <span class="seam-hint">{seam_hint}</span>
         <div class="seam-slider-wrap">
           <span>{seam_human}</span>
           <input type="range" class="seam-slider" min="8" max="92" value="62" aria-label="{seam_slider_label}" />
@@ -231,6 +233,7 @@ def render_home_html(
           <button type="button" class="btn btn-secondary" data-seam-mode="agent" aria-pressed="false">{seam_agent}</button>
         </div>
       </div>
+    </div>
     </div>
 
     <section id="skills" class="proof-section">
@@ -447,7 +450,8 @@ def render_skill_html(base: str, lang: str, skill: Any, raw_skill: str) -> str:
             '<div class="skill-diagram">'
             '<img class="proof-figure" src="/assets/prove-and-prune-pipeline.svg" '
             'alt="prove-and-prune 10-phase loop" width="1200" height="580" loading="lazy" />'
-            "</div>"
+            '<a class="figure-link" href="/assets/prove-and-prune-pipeline.svg">%s</a>'
+            "</div>" % _esc(loc["how_view_full"])
         )
 
     files_block = ""
@@ -469,7 +473,8 @@ def render_skill_html(base: str, lang: str, skill: Any, raw_skill: str) -> str:
 <html lang="{lang}" dir="{dir}">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
   <title>{name} — Unbug</title>
   <meta name="description" content="{desc}" />
   <link rel="alternate" type="text/plain" href="{base}/s/{name}" title="Verbatim skill text" />

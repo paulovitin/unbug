@@ -4,6 +4,8 @@
   document.documentElement.classList.add("js-ready");
 
   const isRtl = document.documentElement.dir === "rtl";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobileMedia = window.matchMedia("(max-width: 720px)");
 
   // ------------------------------------------------------------------
   // 1. Copy prompt buttons
@@ -52,9 +54,16 @@
     }
   }
 
+  function setSeamMode(mode) {
+    if (!stage) return;
+    stage.setAttribute("data-mode", mode);
+    document.querySelectorAll("[data-seam-mode]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-seam-mode") === mode ? "true" : "false");
+    });
+  }
+
   if (stage) {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (reducedMotion || mobileMedia.matches) {
       setSeam(62);
     } else {
       const start = performance.now();
@@ -104,13 +113,20 @@
 
     document.querySelectorAll("[data-seam-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const mode = btn.getAttribute("data-seam-mode") || "human";
-        stage.setAttribute("data-mode", mode);
-        document.querySelectorAll("[data-seam-mode]").forEach((b) => {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
+        setSeamMode(btn.getAttribute("data-seam-mode") || "human");
       });
     });
+
+    const agentLayer = stage.querySelector(".seam-agent");
+    if (agentLayer) {
+      agentLayer.addEventListener("click", (e) => {
+        if (!mobileMedia.matches || stage.getAttribute("data-mode") !== "human") return;
+        if (e.target instanceof Element && e.target.closest("a, button")) return;
+        const sel = window.getSelection();
+        if (sel && sel.toString().length > 0) return;
+        setSeamMode("agent");
+      });
+    }
 
     if (agentPre && agentStats) {
       fetch("/llms.txt", { headers: { Accept: "text/plain" }, cache: "no-store" })
@@ -172,6 +188,7 @@
   let activeIndex = 0;
   let gateApproved = false;
 
+  const phaseRail = inspector.querySelector(".phase-rail");
   const tabs = Array.from(inspector.querySelectorAll(".phase-tab"));
   const titleEl = document.getElementById("ins-title");
   const tagEl = document.getElementById("ins-tag");
@@ -258,16 +275,30 @@
     }
   }
 
+  function centerActiveTab() {
+    const activeTab = tabs[activeIndex];
+    if (!activeTab || !phaseRail) return;
+    if (phaseRail.scrollWidth > phaseRail.clientWidth) {
+      activeTab.scrollIntoView({
+        block: "nearest",
+        inline: "center",
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  }
+
   function selectPhase(idx) {
     if (idx >= 2 && !gateApproved) {
       activeIndex = 1;
       render();
+      centerActiveTab();
       if (lockMsg) lockMsg.hidden = false;
       if (gateBtn) gateBtn.focus();
       return;
     }
     activeIndex = Math.max(0, Math.min(phases.length - 1, idx));
     render();
+    centerActiveTab();
   }
 
   tabs.forEach((tab, idx) => {
