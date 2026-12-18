@@ -1,6 +1,6 @@
 ---
 name: prove-and-prune
-description: Full audit and hardening run that makes a codebase fast and reliable. A six-lens audit recorded in a ledger, the bug history turned into property tests, model checking of the critical state machines, removal of excess code, measured optimization and CI gates. Long-running. Starts read-only and stops for review after the audit.
+description: Full audit and hardening run that makes a codebase fast and reliable. A six-lens audit recorded in a ledger, confirmed bugs turned into property tests, model checking of the critical state machines, removal of excess code, measured optimization and CI gates. Long-running. Starts read-only and stops for review after the audit.
 ---
 
 # Prove and prune
@@ -24,16 +24,29 @@ List every module in LEDGER.md. Make one pass per lens and give every module a v
 - Performance: hot paths, N+1 queries, needless I/O, allocations in loops, blocking calls.
 - Agent-friendliness: slow or flaky tests, hidden global state, magic that grep cannot follow, huge files, missing types, vague error messages.
 
-Every finding gets file:line, evidence, severity and confidence.
+Every finding gets file:line, evidence, confidence and a type: BUG (violates the documented intent or the repo's own convention), DESIGN (a conscious decision: cite where it is recorded), RISK (depends on a scenario not yet observed: cite the assumption) or IMPROVEMENT (works as intended, could be better). Only a BUG gets a severity.
+
+Before recording a finding as a BUG, run three checks and write the evidence for each in LEDGER.md:
+
+- Convention: does a similar flow in the repo do the same (the sale split and the anticipation split, say)? If so, it is not a bug in this flow; at most it is one finding about the whole convention.
+- Recorded decision: do an ADR, the docs, a runbook, an alert, a DLQ or "not observed" notes already cover the case? If so, it is DESIGN or RISK, not BUG.
+- Real impact: what actually happens to the money, the customer and operations? "Stuck until someone reprocesses the DLQ" is not "money is lost".
+
+Inconsistency inside the code itself is strong evidence of a BUG: hunt for it on purpose. Example: every call to a provider treats 429 as throttling, except one.
+
+Then show me the BUGs as a separate list, for someone who knows the domain to confirm or dismiss each one before any test or fix. Log each verdict in the ledger. A BUG goes on to phases 2 to 6 only after it is confirmed.
 
 ## 2. SAFETY NET
 
-Go through the git history and the issues and turn every bug that was fixed into a property test. Run the suite under the race detector or sanitizers if the language has them. Then run mutation testing on the critical modules: every surviving mutant is a blind spot, so add tests until it dies.
+Turn every confirmed BUG into a failing property test, marked as an expected failure until its fix. The value is in the bugs that still exist: regression tests for bugs that were already fixed (git history, issues) are optional, so ask before writing them. Run the suite under the race detector or sanitizers if the language has them. Then run mutation testing on the critical modules: every surviving mutant is a blind spot, so add tests until it dies.
 
 ## 3. MODEL
 
 Model the critical state machines only, using the invariants
-from phase 1 as properties. Pick the checker that fits the
+from phase 1 as properties. Include what people and the
+infrastructure do (DLQ reprocessing, runbooks, alerts, queue
+retries): without them the checker only confirms the
+modeler's assumptions. Pick the checker that fits the
 project and say why:
 
 - Stateright when the code is Rust, so the model is the real
@@ -49,7 +62,9 @@ project and say why:
 
 Run the checker and show the output, the bounds used and the
 number of distinct states explored. Point out where the model
-simplifies the code.
+simplifies the code. For each counterexample, say whether it
+depends on a model assumption that real operations already
+cover; if it does, fix the model, not the code.
 
 ## 4. COUNTEREXAMPLES
 
@@ -61,7 +76,7 @@ Rewrite each implicit state machine as one state type plus one transition functi
 
 ## 6. FIX AND DELETE (only when everything is green)
 
-Work through the audit findings by severity. Every bug or security fix starts with a failing test. Confirm dead code, duplication and unused dependencies with tools (coverage, static analysis) before removing them. Report the lines removed.
+Work through the confirmed BUGs by severity. Every bug or security fix starts with a failing test. Confirm dead code, duplication and unused dependencies with tools (coverage, static analysis) before removing them. Report the lines removed.
 
 ## 7. OPTIMIZE
 
@@ -78,6 +93,8 @@ Run the audit again. Stop when a full pass finds nothing new of medium severity 
 ## RULES
 
 - Never claim anything you did not run. If you could not verify it, write "not verified".
+- A finding that the feature's owner can dismiss with a doc link was not verified. Check the docs first.
+- Before a subagent's finding enters the ledger, check the intent yourself, not just that the line of code exists.
 - A critical security finding jumps the queue: fix it right after phase 2.
 - Small reversible commits, tests green on each one.
 - Ask before changing a public API or observable behavior.
