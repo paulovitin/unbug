@@ -52,7 +52,7 @@ if str(HERE) not in sys.path:
 import locales  # noqa: E402
 import web  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 HOST_RE = re.compile(r"^[A-Za-z0-9.-]{1,253}(:[0-9]{1,5})?$")
