@@ -46,7 +46,7 @@ Shipped in [`skills/prove-and-prune/SKILL.md`](skills/prove-and-prune/SKILL.md),
 ### What sets it apart
 
 - **Read-only first, human review gate** — Phases 0 and 1 change zero code; every finding gets `file:line` evidence in `LEDGER.md` and stops for your go-ahead before editing anything.
-- **Proof before edits** — turns every confirmed bug into a failing property test, mutation-tests the critical modules, and formally model-checks critical state machines (Stateright, FizzBee, SPIN, TLA+/TLC, or exhaustive BFS).
+- **Proof before edits** — turns every confirmed bug into a failing property test, mutation-tests the critical modules, and formally model-checks critical state machines (Stateright, FizzBee, SPIN, TLA+ with TLC or TLA-ts, or exhaustive BFS).
 - **Measured pruning & 10x optimization** — confirms dead code with tooling before deleting, profiles real data first, targets 10x on the three slowest paths, and validates new code against the old implementation as an oracle.
 - **Unprimed final audit** — closes with a separate, context-free agent auditing the final diff and `LEDGER.md`.
 

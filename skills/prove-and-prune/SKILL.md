@@ -36,6 +36,8 @@ Inconsistency inside the code itself is strong evidence of a BUG: hunt for it on
 
 Then show me the BUGs as a separate list, for someone who knows the domain to confirm or dismiss each one before any test or fix. Log each verdict in the ledger. A BUG goes on to phases 2 to 6 only after it is confirmed.
 
+Show the invariants as a second list. Each one cites where the intent is recorded; one you only inferred needs the same confirmation before it becomes a property or an assertion.
+
 ## 2. SAFETY NET
 
 Turn every confirmed BUG into a failing property test, marked as an expected failure until its fix. The value is in the bugs that still exist: regression tests for bugs that were already fixed (git history, issues) are optional, so ask before writing them. Run the suite under the race detector or sanitizers if the language has them. Then run mutation testing on the critical modules: every surviving mutant is a blind spot, so add tests until it dies.
@@ -46,29 +48,38 @@ Model the critical state machines only, using the invariants
 from phase 1 as properties. Include what people and the
 infrastructure do (DLQ reprocessing, runbooks, alerts, queue
 retries): without them the checker only confirms the
-modeler's assumptions. Pick the checker that fits the
-project and say why:
+modeler's assumptions. Split an action wherever another actor
+can step in, and keep together what the code makes atomic.
+Assume a step eventually happens (fairness) only where
+something guarantees it, and cite it: a queue that retries
+does, a person who may never look does not. Pick the checker
+that fits the project and say why:
 
 - Stateright when the code is Rust, so the model is the real
   code. Its liveness checks are incomplete: use it for safety.
 - FizzBee or SPIN (Promela) otherwise; both check liveness
   with fairness. In SPIN, use the breadth-first mode to get
   the shortest trace for safety properties.
-- TLA+ with TLC when Java is available.
+- TLA+ with TLC when Java is available, or with TLA-ts
+  (`npx tla Spec.tla`) when only Node is.
 - A hand-written exhaustive BFS in the project's language only
   for a small machine with safety properties. It must print
-  the shortest counterexample, and you must show that it
-  catches a bug you plant on purpose.
+  the shortest counterexample.
 
-Run the checker and show the output, the bounds used and the
-number of distinct states explored. Point out where the model
+Run the checker and show the output, the bounds used, the
+number of distinct states explored and anything it skipped: a
+skipped action, a parse error or an unfinished search is not
+a pass, whatever the exit status. Show that the checker
+catches a bug you plant on purpose. Point out where the model
 simplifies the code. For each counterexample, say whether it
 depends on a model assumption that real operations already
-cover; if it does, fix the model, not the code.
+cover; if it does, fix the model, not the code. Never weaken
+a property, shrink a bound or add a constraint to make a run
+pass.
 
 ## 4. COUNTEREXAMPLES
 
-Every counterexample trace becomes a test against the real code. If it does not reproduce, the model is wrong: fix the model. If it reproduces, fix the code, one fix per commit. Then add stateful property tests: random sequences of events against the real code, checking every invariant after each step.
+Every counterexample trace becomes a test against the real code. If it does not reproduce, the model is wrong: fix the model. If it reproduces, it is a new finding: put it through phase 1 (type, three checks, confirmation) before any fix, because the property may be what is wrong. Once it is confirmed, fix the code, one fix per commit. Then add stateful property tests: random sequences of events against the real code, checking every invariant after each step.
 
 ## 5. MAKE IT EXPLICIT
 
